@@ -1,0 +1,117 @@
+media:
+  - name: images
+    label: Fotografías
+    input: uploads
+    output: /uploads
+    rename: safe
+    categories: [image]
+
+content:
+  - name: viajes
+    label: Viajes y promociones
+    type: file
+    path: data/trips.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: Destino / título del viaje
+        type: string
+        required: true
+      - name: date
+        label: Fechas del viaje
+        type: string
+      - name: duration
+        label: Duración
+        type: string
+      - name: price
+        label: Precio
+        type: string
+      - name: description
+        label: Descripción
+        type: text
+      - name: includes
+        label: Qué incluye
+        type: string
+        list: true
+      - name: places
+        label: Lugares a visitar
+        type: string
+        list: true
+      - name: image
+        label: Fotografía principal
+        type: image
+        options:
+          media: images
+      - name: active
+        label: Mostrar en la página
+        type: boolean
+
+  - name: destinos
+    label: Destinos y fotografías
+    type: file
+    path: data/destinations.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: Nombre del destino
+        type: string
+        required: true
+      - name: description
+        label: Descripción corta
+        type: text
+      - name: image
+        label: Fotografía
+        type: image
+        options:
+          media: images
+
+  - name: ajustes
+    label: Datos de Yado Tours
+    type: file
+    path: data/site.json
+    format: json
+    fields:
+      - name: brand
+        label: Nombre de la agencia
+        type: string
+      - name: tagline
+        label: Lema
+        type: string
+      - name: hero_badge
+        label: Frase pequeña de portada
+        type: string
+      - name: hero_title_first
+        label: Título principal (línea 1)
+        type: string
+      - name: hero_title_second
+        label: Título principal (línea 2)
+        type: string
+      - name: hero_text
+        label: Texto de portada
+        type: text
+      - name: about_title
+        label: Título de nosotros
+        type: string
+      - name: about_text
+        label: Texto de nosotros
+        type: text
+      - name: whatsapp
+        label: WhatsApp con código de país, sin + ni espacios
+        type: string
+      - name: phone_display
+        label: Teléfono para mostrar
+        type: string
+      - name: instagram
+        label: Instagram
+        type: string
+      - name: facebook
+        label: Facebook
+        type: string
+      - name: logo
+        label: Archivo del logo
+        type: string
+      - name: hero_image
+        label: Imagen de portada
+        type: string
