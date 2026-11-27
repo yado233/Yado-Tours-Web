@@ -1,5 +1,17 @@
 [
-  {"title":"Momentos Yado","description":"Viajar acompañado lo hace diferente.","image":"destino-2.jpeg"},
-  {"title":"Sol y playa","description":"Mar, arena y desconexión.","image":"destino-3.jpeg"},
-  {"title":"Experiencias reales","description":"Recuerdos que quedan para siempre.","image":"destino-4.jpeg"}
+  {
+    "title": "Momentos Yado",
+    "description": "Viajar acompañado lo hace diferente.",
+    "image": "/uploads/img2537-1.jpeg"
+  },
+  {
+    "title": "Sol y playa",
+    "description": "Mar, arena y desconexión.",
+    "image": "/uploads/d44dec01-e833-4514-9468-3eda91abb74a.jpeg"
+  },
+  {
+    "title": "Experiencias reales",
+    "description": "Recuerdos que quedan para siempre.",
+    "image": "/uploads/8cafbdd2-4d1e-4586-8cb3-38741bba7b88.jpeg"
+  }
 ]
