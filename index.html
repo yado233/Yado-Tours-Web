@@ -103,7 +103,16 @@ if(active.length){
     </article>
   `).join('');
 }
-  } catch(e) { console.warn('No se pudo cargar el contenido editable de Yado Tours.',e); }
+  }    const destBox=document.getElementById('destinations-container');
+
+    destBox.innerHTML=(Array.isArray(destinations)?destinations:[]).map(d=>`
+      <div class="dest" style="background-image:url('${esc(imgPath(d.image))}')">
+        <div>
+          <h3>${esc(d.title)}</h3>
+          <p>${esc(d.description||'')}</p>
+        </div>
+      </div>
+    `).join(''); catch(e) { console.warn('No se pudo cargar el contenido editable de Yado Tours.',e); }
 }
 loadYadoContent();
 </script>
