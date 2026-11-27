@@ -1,1 +1,35 @@
-[]
+[
+  {
+    "title": "Año Nuevo en Chichiriviche 🌴",
+    "date": "Del 7 al 10 de enero de 2027",
+    "duration": "3 días y 2 noches ",
+    "price": "150$ por persona",
+    "description": "¡Recibe el 2027 disfrutando de las hermosas playas de Chichiriviche! Comparte días de diversión, descanso y aventura con Yado Tours. ¡Ven a vivir momentos inolvidables!",
+    "includes": [
+      "Transporte ",
+      "Hospedaje",
+      "Comidas",
+      "Lanchas"
+    ],
+    "places": [
+      "Cayó Sal",
+      "Cayó Muerto",
+      "Los Juanes",
+      "Cayó Sombrero"
+    ],
+    "image": "/uploads/img3493.jpeg",
+    "gallery": [
+      "/uploads/img3712.jpeg",
+      "/uploads/img6165.jpeg",
+      "/uploads/img6163.jpeg",
+      "/uploads/img4458.jpeg",
+      "/uploads/img4807.jpeg",
+      "/uploads/img3699.jpeg",
+      "/uploads/img3603.jpeg",
+      "/uploads/030ed410-70c1-4a1b-941f-4df77764aca7.jpeg",
+      "/uploads/d849fc83-e59b-445c-b8a1-6667dadb6628.jpeg",
+      "/uploads/img2537.jpeg"
+    ],
+    "active": true
+  }
+]
