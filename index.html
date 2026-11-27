@@ -80,7 +80,7 @@ if(active.length){
         <div class="trip-gallery" style="display:flex;gap:10px;overflow-x:auto;padding:12px 0">
           ${t.gallery.map(photo=>`
             <img src="${esc(imgPath(photo))}"
-     onclick="window.open(this.src, '_blank')"
+     onclick="mostrarFoto(this.src)"
      style="cursor:zoom-in"
                  alt="Fotografía de ${esc(t.title)}"
                  loading="lazy"
