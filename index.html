@@ -70,10 +70,39 @@ async function loadYadoContent(){
     document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>a.href=wa);
     const tripsBox=document.getElementById('trips-container');
     const active=(Array.isArray(trips)?trips:[]).filter(t=>t.active!==false);
-    if(active.length){tripsBox.innerHTML=active.map(t=>`<article class="card trip-grid"><div class="trip-photo" style="background-image:url('${esc(imgPath(t.image))}')"></div><div class="trip-content"><span class="tag">PRÓXIMA EXPERIENCIA</span><h3>${esc(t.title)}</h3><p>${esc(t.description||'Consulta todos los detalles de este viaje con nuestro equipo.')}</p><div class="price">${esc(t.price||'Consulta precio')}</div><div class="details"><div class="detail"><b>📅 Fechas</b>${esc(t.date||'Por confirmar')}</div><div class="detail"><b>⏱️ Duración</b>${esc(t.duration||'Por confirmar')}</div></div>${(t.includes||[]).length?`<div class="included">${t.includes.map(x=>`<span class="pill">✓ ${esc(x)}</span>`).join('')}</div>`:''}${(t.places||[]).length?`<p><b>Lugares:</b> ${t.places.map(esc).join(' · ')}</p>`:''}<a class="btn btn-main" href="${wa}" target="_blank" rel="noopener">📲 Reservar / consultar</a></div></article>`).join('');}
-    else {tripsBox.innerHTML='<div class="card" style="padding:34px;text-align:center"><span class="tag">NUEVAS FECHAS PRÓXIMAMENTE</span><h3>Estamos preparando nuevas aventuras</h3><p>Escríbenos por WhatsApp y te enviaremos las fechas, precios y todo lo que incluye cada experiencia.</p><a class="btn btn-main" href="'+wa+'" target="_blank" rel="noopener">📲 Consultar próximos viajes</a></div>';}
-    const destBox=document.getElementById('destinations-container');
-    destBox.innerHTML=(Array.isArray(destinations)?destinations:[]).map(d=>`<div class="dest" style="background-image:url('${esc(imgPath(d.image))}')"><div><h3>${esc(d.title)}</h3><p>${esc(d.description||'')}</p></div></div>`).join('');
+    
+if(active.length){
+  tripsBox.innerHTML=active.map(t=>`
+    <article class="card trip-grid">
+      <div class="trip-photo" style="background-image:url('${esc(imgPath(t.image))}')"></div>
+
+      ${(Array.isArray(t.gallery)&&t.gallery.length)?`
+        <div class="trip-gallery" style="display:flex;gap:10px;overflow-x:auto;padding:12px 0">
+          ${t.gallery.map(photo=>`
+            <img src="${esc(imgPath(photo))}"
+                 alt="Fotografía de ${esc(t.title)}"
+                 loading="lazy"
+                 style="width:150px;height:110px;object-fit:cover;border-radius:12px;flex-shrink:0">
+          `).join('')}
+        </div>
+      `:''}
+
+      <div class="trip-content">
+        <span class="tag">PRÓXIMA EXPERIENCIA</span>
+        <h3>${esc(t.title)}</h3>
+        <p>${esc(t.description||'Consulta todos los detalles de este viaje con nuestro equipo.')}</p>
+        <div class="price">${esc(t.price||'Consulta precio')}</div>
+        <div class="details">
+          <div class="detail"><b>📅 Fechas</b>${esc(t.date||'Por confirmar')}</div>
+          <div class="detail"><b>⏱️ Duración</b>${esc(t.duration||'Por confirmar')}</div>
+        </div>
+        ${(t.includes||[]).length?`<div class="included">${t.includes.map(x=>`<span class="pill">✓ ${esc(x)}</span>`).join('')}</div>`:''}
+        ${(t.places||[]).length?`<p><b>Lugares:</b> ${t.places.map(esc).join(' · ')}</p>`:''}
+        <a class="btn btn-main" href="${wa}" target="_blank" rel="noopener">📲 Reservar / consultar</a>
+      </div>
+    </article>
+  `).join('');
+}
   } catch(e) { console.warn('No se pudo cargar el contenido editable de Yado Tours.',e); }
 }
 loadYadoContent();
