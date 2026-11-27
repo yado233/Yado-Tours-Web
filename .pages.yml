@@ -1,10 +1,10 @@
 media:
-  - name: images
-    label: Fotografías
-    input: uploads
-    output: /uploads
-    rename: safe
-    categories: [image]
+  - name: gallery
+    label: Galeria de fotografías
+    type: imagen
+    list: true
+    options:
+    media: imagen
 
 content:
   - name: viajes
