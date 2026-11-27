@@ -1,0 +1,18 @@
+YADO TOURS - SITIO WEB CON PANEL DE CONTENIDO
+
+Este proyecto está preparado para Cloudflare Pages conectado a GitHub y Pages CMS.
+
+IMPORTANTE:
+- No usar Cloudflare Pages Direct Upload. Crear el proyecto mediante Git integration con GitHub.
+- El panel de edición estará en https://app.pagescms.org/ (iniciar sesión con GitHub).
+- En Pages CMS, instalar/autorizar la aplicación GitHub y abrir este repositorio.
+- El archivo .pages.yml define los campos editables.
+- La página lee data/site.json, data/trips.json y data/destinations.json.
+- Las fotografías que subas desde Pages CMS se guardan en /uploads.
+
+Archivos editables desde Pages CMS:
+1. Viajes y promociones: agregar destinos, fechas, duración, precio, descripción, incluidos, lugares, foto y estado visible.
+2. Destinos y fotografías: cambiar los bloques de destinos de la página.
+3. Datos de Yado Tours: lema, textos, WhatsApp, teléfono y redes.
+
+No publiques este sitio con fechas antiguas. El archivo de viajes inicia vacío para que agregues únicamente salidas vigentes.

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yado Tours | Viajar es vivir</title>
+<meta name="description" content="Yado Tours — experiencias, playas y destinos inolvidables. Viajar es vivir, nosotros lo hacemos posible.">
+<style>
+:root{--teal:#087f8f;--deep:#063e49;--sand:#f8edd8;--gold:#f5ad21;--coral:#ef654e;--ink:#17383d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fffdf8}
+a{text-decoration:none;color:inherit}.nav{position:fixed;z-index:20;top:0;left:0;right:0;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(8,127,143,.12)}
+.nav-inner{max-width:1180px;margin:auto;height:78px;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--deep)}.brand img{width:58px;height:58px;object-fit:cover;border-radius:50%}.brand span{font-size:19px}.navlinks{display:flex;gap:28px;font-size:14px;font-weight:700}.navlinks a:hover{color:var(--teal)}
+.hero{min-height:760px;padding:130px 24px 80px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(3,48,58,.86),rgba(3,48,58,.45) 48%,rgba(3,48,58,.08)),url("chichiriviche-principal.jpeg") center 17%/cover no-repeat;color:white}
+.hero-inner{max-width:1180px;width:100%;margin:auto}.eyebrow{display:inline-block;background:var(--gold);color:#17383d;padding:9px 15px;border-radius:30px;font-weight:900;font-size:13px;letter-spacing:.7px}
+.hero h1{font-size:clamp(48px,8vw,92px);line-height:.9;margin:22px 0 18px;max-width:760px;letter-spacing:-3px}.hero h1 span{color:#75d7dd}.hero p{font-size:20px;line-height:1.55;max-width:620px;margin:0 0 30px}.buttons{display:flex;gap:12px;flex-wrap:wrap}.btn{padding:15px 22px;border-radius:12px;font-weight:900;display:inline-block}.btn-main{background:var(--gold);color:#17383d}.btn-ghost{border:1px solid rgba(255,255,255,.65);background:rgba(255,255,255,.1)}
+.section{padding:82px 24px}.section.alt{background:var(--sand)}.wrap{max-width:1180px;margin:auto}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:32px}.kicker{color:var(--teal);font-weight:900;text-transform:uppercase;letter-spacing:1.5px;font-size:12px}.section h2{font-size:42px;margin:8px 0 0;letter-spacing:-1.3px}.muted{color:#63787c;max-width:540px;line-height:1.6}
+.card{background:white;border-radius:22px;overflow:hidden;box-shadow:0 14px 45px rgba(15,57,62,.11);border:1px solid rgba(8,127,143,.09)}.trip-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:0}.trip-photo{min-height:470px;background:url("chichiriviche-principal.jpeg") center/cover}.trip-content{padding:38px}.tag{display:inline-block;padding:7px 11px;border-radius:999px;background:#e7f6f6;color:var(--teal);font-size:12px;font-weight:900}.trip-content h3{font-size:34px;margin:16px 0 8px}.price{font-size:42px;font-weight:900;color:var(--teal);margin:12px 0 20px}.details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 24px}.detail{padding:13px;background:#faf7ef;border-radius:12px;font-size:14px}.detail b{display:block;margin-bottom:4px;color:var(--deep)}
+.included{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.pill{padding:8px 11px;background:#eef8f7;border-radius:999px;font-size:13px;font-weight:700}
+.dest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.dest{position:relative;min-height:300px;border-radius:20px;overflow:hidden;color:white;display:flex;align-items:end;padding:22px;background-size:cover;background-position:center;box-shadow:0 10px 35px rgba(0,0,0,.13)}.dest:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.72))}.dest div{position:relative;z-index:1}.dest h3{margin:0 0 5px;font-size:24px}.dest p{margin:0;font-size:13px;opacity:.9}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.about-box{background:var(--deep);color:white;border-radius:28px;padding:40px}.about-box h3{font-size:30px;margin-top:0}.about-box p{line-height:1.7;color:#d6e8e9}.checks{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:24px}.checks div{font-weight:800}.checks div:before{content:"✓";display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#27a66f;margin-right:9px}
+.cta{padding:65px 24px;background:linear-gradient(120deg,var(--teal),var(--deep));color:white}.cta-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:30px}.cta h2{font-size:40px;margin:0 0 8px}.cta p{margin:0;color:#d7eeee}
+footer{padding:30px 24px;background:#052f38;color:#d6e8e9}.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}.social{font-weight:900;color:white}
+@media(max-width:800px){.navlinks{display:none}.hero{min-height:680px}.hero h1{letter-spacing:-2px}.section{padding:62px 18px}.trip-grid,.about{grid-template-columns:1fr}.trip-photo{min-height:320px}.dest-grid{grid-template-columns:1fr}.section-head{display:block}.cta-inner{display:block}.cta .btn{margin-top:22px}.details{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+<a class="brand" href="#inicio"><img id="brand-logo" src="logo-yado-tours.jpg" alt="Yado Tours"><span id="brand-name">Yado Tours</span></a>
+<div class="navlinks"><a href="#viajes">Viajes</a><a href="#destinos">Destinos</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></div>
+</div></nav>
+
+<header class="hero" id="inicio"><div class="hero-inner">
+<div class="eyebrow" id="hero-badge">🌴 EXPERIENCIAS QUE SE VIVEN</div>
+<h1><span id="hero-title-first">Viajar es vivir.</span><br><span id="hero-title-second">Nosotros lo hacemos posible.</span></h1>
+<p id="hero-text">Descubre playas, naturaleza y momentos inolvidables con Yado Tours. Tú eliges el destino; nosotros hacemos que el viaje sea especial.</p>
+<div class="buttons"><a class="btn btn-main" href="#viajes">Ver próximos viajes</a><a class="btn btn-ghost" href="#contacto">Reservar ahora</a></div>
+</div></header>
+
+<section class="section" id="viajes"><div class="wrap">
+<div class="section-head"><div><div class="kicker">Próximas aventuras</div><h2>Tu próximo destino te espera</h2></div><p class="muted">Estamos preparando nuevas experiencias para que sigas descubriendo lugares inolvidables con Yado Tours.</p></div>
+<div id="trips-container" class="trip-list"></div>
+</div></section>
+
+<section class="section alt" id="destinos"><div class="wrap">
+<div class="section-head"><div><div class="kicker">Explora</div><h2>Destinos para recordar</h2></div><p class="muted">Un adelanto visual de las experiencias que compartimos con nuestros viajeros.</p></div>
+<div class="dest-grid" id="destinations-container"></div>
+</div></div></section>
+
+<section class="section" id="nosotros"><div class="wrap about">
+<div><div class="kicker" id="about-brand">Yado Tours</div><h2 id="about-title">Más que un viaje, una experiencia.</h2><p class="muted" id="about-text">Creamos experiencias turísticas para que puedas descubrir nuevos lugares, compartir con otros viajeros y disfrutar cada momento del camino.</p><div class="checks"><div>Viajes organizados</div><div>Atención cercana</div><div>Experiencias reales</div><div>Momentos inolvidables</div></div></div>
+<div class="about-box"><h3>Tu próxima aventura empieza aquí.</h3><p>Cuéntanos qué destino quieres conocer y te ayudamos a encontrar la experiencia Yado Tours ideal para ti.</p><a class="btn btn-main" href="#contacto">Hablar con Yado Tours</a></div>
+</div></section>
+
+<section class="cta" id="contacto"><div class="cta-inner"><div><h2>¿Listo para viajar?</h2><p>Reserva tu puesto y empieza a planificar tu próxima aventura.</p></div><a class="btn btn-main" href="https://wa.me/584146243917?text=Hola%20Yado%20Tours%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20pr%C3%B3ximos%20viajes." target="_blank" rel="noopener">WhatsApp · <span id="phone-display">0414-6243917</span></a></div></section>
+
+<footer><div class="footer-inner"><div>© 2026 <span id="footer-brand">Yado Tours</span> · <span id="footer-tagline">Viajar es vivir, nosotros lo hacemos posible.</span></div><div class="social">Instagram / Facebook · <span id="social-handle">@yadotours</span></div></div></footer>
+<script>
+const esc = (v='') => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const imgPath = (p) => p ? (p.startsWith('/') || p.startsWith('http') ? p : p) : 'chichiriviche-principal.jpeg';
+async function loadYadoContent(){
+  try {
+    const [siteRes,tripsRes,destRes] = await Promise.all([fetch('data/site.json'),fetch('data/trips.json'),fetch('data/destinations.json')]);
+    const site = await siteRes.json(); const trips = await tripsRes.json(); const destinations = await destRes.json();
+    const setText=(id,val)=>{const el=document.getElementById(id);if(el&&val!==undefined)el.textContent=val;};
+    setText('brand-name',site.brand);setText('about-brand',site.brand);setText('footer-brand',site.brand);setText('footer-tagline',site.tagline);setText('hero-badge',site.hero_badge);setText('hero-title-first',site.hero_title_first);setText('hero-title-second',site.hero_title_second);setText('hero-text',site.hero_text);setText('about-title',site.about_title);setText('about-text',site.about_text);setText('phone-display',site.phone_display);setText('social-handle',site.instagram);
+    const logo=document.getElementById('brand-logo');if(logo&&site.logo)logo.src=imgPath(site.logo);
+    const hero=document.querySelector('.hero');if(hero&&site.hero_image)hero.style.backgroundImage=`linear-gradient(90deg,rgba(3,48,58,.86),rgba(3,48,58,.45) 48%,rgba(3,48,58,.08)),url("${imgPath(site.hero_image)}")`;
+    const wa=`https://wa.me/${site.whatsapp||'584146243917'}?text=${encodeURIComponent('Hola Yado Tours, quiero información sobre los próximos viajes.')}`;
+    document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>a.href=wa);
+    const tripsBox=document.getElementById('trips-container');
+    const active=(Array.isArray(trips)?trips:[]).filter(t=>t.active!==false);
+    if(active.length){tripsBox.innerHTML=active.map(t=>`<article class="card trip-grid"><div class="trip-photo" style="background-image:url('${esc(imgPath(t.image))}')"></div><div class="trip-content"><span class="tag">PRÓXIMA EXPERIENCIA</span><h3>${esc(t.title)}</h3><p>${esc(t.description||'Consulta todos los detalles de este viaje con nuestro equipo.')}</p><div class="price">${esc(t.price||'Consulta precio')}</div><div class="details"><div class="detail"><b>📅 Fechas</b>${esc(t.date||'Por confirmar')}</div><div class="detail"><b>⏱️ Duración</b>${esc(t.duration||'Por confirmar')}</div></div>${(t.includes||[]).length?`<div class="included">${t.includes.map(x=>`<span class="pill">✓ ${esc(x)}</span>`).join('')}</div>`:''}${(t.places||[]).length?`<p><b>Lugares:</b> ${t.places.map(esc).join(' · ')}</p>`:''}<a class="btn btn-main" href="${wa}" target="_blank" rel="noopener">📲 Reservar / consultar</a></div></article>`).join('');}
+    else {tripsBox.innerHTML='<div class="card" style="padding:34px;text-align:center"><span class="tag">NUEVAS FECHAS PRÓXIMAMENTE</span><h3>Estamos preparando nuevas aventuras</h3><p>Escríbenos por WhatsApp y te enviaremos las fechas, precios y todo lo que incluye cada experiencia.</p><a class="btn btn-main" href="'+wa+'" target="_blank" rel="noopener">📲 Consultar próximos viajes</a></div>';}
+    const destBox=document.getElementById('destinations-container');
+    destBox.innerHTML=(Array.isArray(destinations)?destinations:[]).map(d=>`<div class="dest" style="background-image:url('${esc(imgPath(d.image))}')"><div><h3>${esc(d.title)}</h3><p>${esc(d.description||'')}</p></div></div>`).join('');
+  } catch(e) { console.warn('No se pudo cargar el contenido editable de Yado Tours.',e); }
+}
+loadYadoContent();
+</script>
+</body></html>
