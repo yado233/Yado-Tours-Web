@@ -28,7 +28,7 @@ button:disabled{opacity:.6}
 .bar{flex:1;min-width:3px;background:#3c8b87;border-radius:4px 4px 0 0;position:relative}
 .bar span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:9px;color:#697789}
 .muted{color:#697789;font-size:13px}
-.error{color:#b42318;font-size:13px}
+.error{color:#b42318;font-size:13px;overflow-wrap:anywhere}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 #dashboard{display:none}
 @media(min-width:650px){.stats{grid-template-columns:repeat(3,1fr)}}
@@ -107,30 +107,34 @@ button:disabled{opacity:.6}
 const loginSection = document.getElementById("login");
 const dashboard = document.getElementById("dashboard");
 
+async function readResponse(response){
+  const responseText = await response.text();
+
+  try{
+    return responseText ? JSON.parse(responseText) : {};
+  }catch{
+    return {error:responseText || "El servidor devolvió una respuesta inválida."};
+  }
+}
+
 async function loadAnalytics(){
   const dataError = document.getElementById("dataError");
   dataError.textContent = "";
 
   try{
     const response = await fetch("/api/analytics",{
+      method:"GET",
       credentials:"same-origin",
       cache:"no-store"
     });
 
-    const responseText = await response.text();
+    const data = await readResponse(response);
 
-let data = {};
-try {
-  data = JSON.parse(responseText);
-} catch {
-  data = { error: responseText };
-}
-
-if(!response.ok){
-  throw new Error(
-    data.error || "Correo o contraseña incorrectos."
-  );
-}
+    if(!response.ok){
+      throw new Error(
+        data.error || "No se pudieron cargar las estadísticas."
+      );
+    }
 
     const rows = data.daily || [];
 
@@ -163,11 +167,11 @@ if(!response.ok){
       bar.style.height =
         Math.max(2,(row.count/max)*130) + "px";
 
-      bar.title =
-        row.dimensions.date + ": " + row.count + " vistas";
+      const date = row.dimensions?.date || "";
+      bar.title = date + ": " + (row.count || 0) + " vistas";
 
       const label = document.createElement("span");
-      label.textContent = row.dimensions.date.slice(8);
+      label.textContent = date.slice(8);
 
       bar.appendChild(label);
       chart.appendChild(bar);
@@ -183,9 +187,10 @@ if(!response.ok){
 
     rows.slice(-7).reverse().forEach(row=>{
       const line = document.createElement("p");
+      const date = row.dimensions?.date || "Fecha no disponible";
 
       line.textContent =
-        row.dimensions.date + " — " +
+        date + " — " +
         (row.count || 0) + " vistas — " +
         (row.sum?.visits || 0) + " visitas";
 
@@ -201,6 +206,7 @@ if(!response.ok){
 async function checkSession(){
   try{
     const response = await fetch("/api/me",{
+      method:"GET",
       credentials:"same-origin",
       cache:"no-store"
     });
@@ -220,10 +226,10 @@ document.getElementById("loginForm").addEventListener(
     event.preventDefault();
 
     const button = document.getElementById("loginButton");
-    const error = document.getElementById("loginError");
+    const errorElement = document.getElementById("loginError");
 
     button.disabled = true;
-    error.textContent = "Comprobando acceso...";
+    errorElement.textContent = "Comprobando acceso...";
 
     try{
       const response = await fetch("/api/login",{
@@ -231,12 +237,12 @@ document.getElementById("loginForm").addEventListener(
         credentials:"same-origin",
         headers:{"Content-Type":"application/json"},
         body:JSON.stringify({
-          email:document.getElementById("email").value,
+          email:document.getElementById("email").value.trim(),
           password:document.getElementById("password").value
         })
       });
 
-      const data = await response.json();
+      const data = await readResponse(response);
 
       if(!response.ok){
         throw new Error(
@@ -251,7 +257,7 @@ document.getElementById("loginForm").addEventListener(
       await loadAnalytics();
 
     }catch(err){
-      error.textContent =
+      errorElement.textContent =
         err.message || "No se pudo iniciar sesión.";
 
     }finally{
@@ -270,6 +276,7 @@ document.getElementById("logoutButton").addEventListener(
     }finally{
       dashboard.style.display = "none";
       loginSection.style.display = "block";
+      document.getElementById("loginError").textContent = "";
     }
   }
 );
