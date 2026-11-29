@@ -100,7 +100,7 @@ content:
       - name: caption
         label: Descripción
         type: string
-  - name: ajustes
+- name: ajustes
     label: Datos de Yado Tours
     type: file
     path: data/site.json
@@ -161,3 +161,42 @@ content:
       - name: hero_image
         label: Imagen de portada
         type: string
+
+- name: pagos
+    label: Precios y formas de pago
+    type: file
+    path: data/payments.json
+    format: json
+    fields:
+      - name: low_season
+        label: Precio temporada baja
+        type: string
+
+      - name: high_season
+        label: Precio temporada alta
+        type: string
+
+      - name: reservation
+        label: Precio de reserva
+        type: string
+
+      - name: payment_methods
+        label: Métodos de pago
+        type: string
+        list: true
+
+      - name: payment_description
+        label: Descripción de los abonos
+        type: text
+
+      - name: payment_deadline
+        label: Fecha límite de pago
+        type: text
+
+      - name: cta_title
+        label: Título promocional
+        type: string
+
+      - name: cta_text
+        label: Texto promocional
+        type: text
