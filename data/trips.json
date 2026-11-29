@@ -31,5 +31,18 @@
       "/uploads/img2537.jpeg"
     ],
     "active": true
+  },
+  {
+    "title": "Viva Carnavales 2027 ",
+    "date": "Del 7 al 9 de febrero de 2027",
+    "duration": "3 días y 2 noches",
+    "price": "$160 por persona",
+    "description": "¡Vive los Carnavales 2027 junto a Yado Tours! Disfruta de 3 días y 2 noches en Chichiriviche, con playas espectaculares, diversión y momentos inolvidables. ¡Una experiencia todo incluido para disfrutar al máximo!",
+    "includes": [
+      "Transporte ",
+      "Hospedaje",
+      "Comidas"
+    ],
+    "active": false
   }
 ]
