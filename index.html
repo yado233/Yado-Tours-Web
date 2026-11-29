@@ -143,7 +143,44 @@ try{const r=await fetch('data/gallery.json');if(!r.ok)throw Error();const photos
 try{const r=await fetch('data/site.json');if(!r.ok)throw Error();const site=await r.json();const set=(id,v)=>{const el=document.getElementById(id);if(el&&v!=null)el.textContent=v};
 set('brand-name',site.brand);set('about-brand',site.brand);set('footer-brand',site.brand);set('footer-tagline',site.tagline);set('hero-badge',site.hero_badge);set('hero-title-first',site.hero_title_first);set('hero-title-second',site.hero_title_second);set('hero-text',site.hero_text);set('about-title',site.about_title);set('about-text',site.about_text);set('phone-display',site.phone_display);set('social-handle',site.instagram);
 const logo=document.getElementById('brand-logo');if(logo&&site.logo)logo.src=imgPath(site.logo);const hero=document.querySelector('.hero');if(hero&&site.hero_image)hero.style.backgroundImage=`linear-gradient(90deg,rgba(3,48,58,.86),rgba(3,48,58,.45) 48%,rgba(3,48,58,.08)),url("${imgPath(site.hero_image)}")`;
-const contact=document.getElementById('contact-whatsapp');if(contact){const n=site.whatsapp||'584146243917';contact.href=`https://wa.me/${n}?text=${encodeURIComponent('Hola Yado Tours, quiero información sobre los próximos viajes.')}`}}catch(e){console.warn('No se pudieron cargar los datos de Yado Tours',e)}
+const contact=document.getElementById('contact-whatsapp');if(contact){const n=site.whatsapp||'584146243917';contact.href=`https://wa.me/${n}?text=${encodeURIComponent('Hola Yado Tours, quiero información sobre los próximos viajes.')}`}}catch(e){console.warn('No se pudieron cargar los datos de Yado Tours',e)try {
+  const r = await fetch('data/payments.json');
+  if (!r.ok) throw Error('No se pudieron cargar los pagos');
+
+  const payments = await r.json();
+  const cards = document.querySelectorAll('#pagos .payment-card');
+
+  if (cards.length >= 4) {
+    const prices = cards[0].querySelectorAll('.payment-price');
+    if (prices[0]) prices[0].textContent = 'Temporada baja: ' + payments.low_season;
+    if (prices[1]) prices[1].textContent = 'Temporada alta: ' + payments.high_season;
+
+    const reservation = cards[1].querySelector('.payment-price');
+    if (reservation) reservation.textContent = 'Reserva: ' + payments.reservation;
+
+    const reservationTexts = cards[1].querySelectorAll('p');
+    if (reservationTexts[0]) reservationTexts[0].textContent = payments.payment_description;
+    if (reservationTexts[1]) reservationTexts[1].textContent = payments.payment_deadline;
+
+    const list = cards[2].querySelector('ul');
+    if (list) {
+      list.replaceChildren();
+      (payments.payment_methods || []).forEach(method => {
+        const li = document.createElement('li');
+        li.textContent = method;
+        list.appendChild(li);
+      });
+    }
+
+    const title = cards[3].querySelector('h3');
+    const description = cards[3].querySelector('p');
+
+    if (title) title.textContent = payments.cta_title;
+    if (description) description.textContent = payments.cta_text;
+  }
+} catch (e) {
+  console.warn('No se pudieron cargar los precios y pagos', e);
+}
 }
 loadYadoContent();
 </script>
