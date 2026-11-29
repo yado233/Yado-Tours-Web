@@ -85,7 +85,21 @@ content:
         type: image
         options:
           media: images
-
+  - name: galeria
+    label: Galería de viajes
+    type: file
+    path: data/gallery.json
+    format: json
+    list: true
+    fields:
+      - name: image
+        label: Fotografía
+        type: image
+        options:
+          media: images
+      - name: caption
+        label: Descripción
+        type: string
   - name: ajustes
     label: Datos de Yado Tours
     type: file
