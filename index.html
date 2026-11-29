@@ -129,59 +129,145 @@ footer{padding:30px 24px;background:#052f38;color:#d6e8e9}.footer-inner{max-widt
 </div></section>
 <section class="cta" id="contacto"><div class="cta-inner"><div><h2>¿Listo para viajar?</h2><p>Reserva tu puesto y empieza a planificar tu próxima aventura.</p></div><a class="btn btn-main" id="contact-whatsapp" href="https://wa.me/584146243917" target="_blank" rel="noopener">WhatsApp · <span id="phone-display">0414-6243917</span></a></div></section>
 <footer><div class="footer-inner"><div>© 2026 <span id="footer-brand">Yado Tours</span> · <span id="footer-tagline">Viajar es vivir, nosotros lo hacemos posible.</span></div><div class="social">Instagram / Facebook · <span id="social-handle">@yadotours</span></div></div></footer>
+
 <script>
 const esc=(v='')=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const imgPath=p=>p||'chichiriviche-principal.jpeg';
+
 async function loadYadoContent(){
-const tripsBox=document.getElementById('trips-container'),destBox=document.getElementById('destinations-container'),galleryBox=document.getElementById('gallery-container');
-try{const r=await fetch('data/trips.json');if(!r.ok)throw Error();const trips=await r.json();const active=(Array.isArray(trips)?trips:[]).filter(t=>t.active!==false);
-tripsBox.innerHTML=active.length?active.map(t=>{const wa='https://wa.me/584146243917?text='+encodeURIComponent('Hola Yado Tours, quiero información sobre '+t.title);const includes=Array.isArray(t.includes)?t.includes:[],places=Array.isArray(t.places)?t.places:[],photos=Array.isArray(t.gallery)?t.gallery:[];
-return `<article class="card trip-grid"><div class="trip-photo" style="background-image:url('${esc(imgPath(t.image))}')"></div><div class="trip-content"><span class="tag">PRÓXIMA EXPERIENCIA</span><h3>${esc(t.title)}</h3><p>${esc(t.description||'Consulta todos los detalles de este viaje con nuestro equipo.')}</p><div class="price">${esc(t.price||'Consulta precio')}</div><div class="details"><div class="detail"><b>📅 Fechas</b>${esc(t.date||'Por confirmar')}</div><div class="detail"><b>⏱️ Duración</b>${esc(t.duration||'Por confirmar')}</div></div>${includes.length?`<div class="included">${includes.map(x=>`<span class="pill">✓ ${esc(x)}</span>`).join('')}</div>`:''}${places.length?`<p><b>Lugares:</b> ${places.map(esc).join(' · ')}</p>`:''}<a class="reserve-btn" href="${wa}" target="_blank" rel="noopener">📲 Reservar / consultar</a></div>${photos.length?`<div class="trip-gallery">${photos.map(p=>`<img src="${esc(imgPath(p))}" alt="Fotografía de ${esc(t.title)}" loading="lazy">`).join('')}</div>`:''}</article>`}).join(''):'<p>Próximamente anunciaremos nuevos viajes.</p>';
-}catch(e){tripsBox.innerHTML='<p>No pudimos cargar los viajes. Inténtalo nuevamente más tarde.</p>'}
-try{const r=await fetch('data/destinations.json');if(!r.ok)throw Error();const ds=await r.json();destBox.innerHTML=(Array.isArray(ds)?ds:[]).map(d=>`<div class="dest" style="background-image:url('${esc(imgPath(d.image))}')"><div><h3>${esc(d.title)}</h3><p>${esc(d.description||'')}</p></div></div>`).join('')}catch(e){console.warn('No se pudieron cargar destinos',e)}
-try{const r=await fetch('data/gallery.json');if(!r.ok)throw Error();const photos=await r.json();galleryBox.innerHTML=(Array.isArray(photos)?photos:[]).map(p=>`<figure><img src="${esc(imgPath(p.image))}" alt="${esc(p.caption||'Recuerdo de Yado Tours')}" loading="lazy"><figcaption>${esc(p.caption||'Recuerdo de Yado Tours')}</figcaption></figure>`).join('')}catch(e){galleryBox.innerHTML='<p>Próximamente compartiremos más recuerdos de nuestros viajes.</p>'}
-try{const r=await fetch('data/site.json');if(!r.ok)throw Error();const site=await r.json();const set=(id,v)=>{const el=document.getElementById(id);if(el&&v!=null)el.textContent=v};
-set('brand-name',site.brand);set('about-brand',site.brand);set('footer-brand',site.brand);set('footer-tagline',site.tagline);set('hero-badge',site.hero_badge);set('hero-title-first',site.hero_title_first);set('hero-title-second',site.hero_title_second);set('hero-text',site.hero_text);set('about-title',site.about_title);set('about-text',site.about_text);set('phone-display',site.phone_display);set('social-handle',site.instagram);
-const logo=document.getElementById('brand-logo');if(logo&&site.logo)logo.src=imgPath(site.logo);const hero=document.querySelector('.hero');if(hero&&site.hero_image)hero.style.backgroundImage=`linear-gradient(90deg,rgba(3,48,58,.86),rgba(3,48,58,.45) 48%,rgba(3,48,58,.08)),url("${imgPath(site.hero_image)}")`;
-const contact=document.getElementById('contact-whatsapp');if(contact){const n=site.whatsapp||'584146243917';contact.href=`https://wa.me/${n}?text=${encodeURIComponent('Hola Yado Tours, quiero información sobre los próximos viajes.')}`}}catch(e){console.warn('No se pudieron cargar los datos de Yado Tours',e)try {
-  const r = await fetch('data/payments.json');
-  if (!r.ok) throw Error('No se pudieron cargar los pagos');
+  const tripsBox=document.getElementById('trips-container');
+  const destBox=document.getElementById('destinations-container');
+  const galleryBox=document.getElementById('gallery-container');
 
-  const payments = await r.json();
-  const cards = document.querySelectorAll('#pagos .payment-card');
+  try{
+    const r=await fetch('data/trips.json');
+    if(!r.ok)throw Error();
+    const trips=await r.json();
+    const active=(Array.isArray(trips)?trips:[]).filter(t=>t.active!==false);
 
-  if (cards.length >= 4) {
-    const prices = cards[0].querySelectorAll('.payment-price');
-    if (prices[0]) prices[0].textContent = 'Temporada baja: ' + payments.low_season;
-    if (prices[1]) prices[1].textContent = 'Temporada alta: ' + payments.high_season;
+    tripsBox.innerHTML=active.length?active.map(t=>{
+      const wa='https://wa.me/584146243917?text='+encodeURIComponent('Hola Yado Tours, quiero información sobre '+t.title);
+      const includes=Array.isArray(t.includes)?t.includes:[];
+      const places=Array.isArray(t.places)?t.places:[];
+      const photos=Array.isArray(t.gallery)?t.gallery:[];
+      return `<article class="card trip-grid">
+        <div class="trip-photo" style="background-image:url('${esc(imgPath(t.image))}')"></div>
+        <div class="trip-content">
+          <span class="tag">PRÓXIMA EXPERIENCIA</span>
+          <h3>${esc(t.title)}</h3>
+          <p>${esc(t.description||'Consulta todos los detalles de este viaje con nuestro equipo.')}</p>
+          <div class="price">${esc(t.price||'Consulta precio')}</div>
+          <div class="details">
+            <div class="detail"><b>📅 Fechas</b>${esc(t.date||'Por confirmar')}</div>
+            <div class="detail"><b>⏱️ Duración</b>${esc(t.duration||'Por confirmar')}</div>
+          </div>
+          ${includes.length?`<div class="included">${includes.map(x=>`<span class="pill">✓ ${esc(x)}</span>`).join('')}</div>`:''}
+          ${places.length?`<p><b>Lugares:</b> ${places.map(esc).join(' · ')}</p>`:''}
+          <a class="reserve-btn" href="${wa}" target="_blank" rel="noopener">📲 Reservar / consultar</a>
+        </div>
+        ${photos.length?`<div class="trip-gallery">${photos.map(p=>`<img src="${esc(imgPath(p))}" alt="Fotografía de ${esc(t.title)}" loading="lazy">`).join('')}</div>`:''}
+      </article>`;
+    }).join(''):'<p>Próximamente anunciaremos nuevos viajes.</p>';
+  }catch(e){
+    tripsBox.innerHTML='<p>No pudimos cargar los viajes. Inténtalo nuevamente más tarde.</p>';
+  }
 
-    const reservation = cards[1].querySelector('.payment-price');
-    if (reservation) reservation.textContent = 'Reserva: ' + payments.reservation;
+  try{
+    const r=await fetch('data/destinations.json');
+    if(!r.ok)throw Error();
+    const ds=await r.json();
+    destBox.innerHTML=(Array.isArray(ds)?ds:[]).map(d=>`<div class="dest" style="background-image:url('${esc(imgPath(d.image))}')"><div><h3>${esc(d.title)}</h3><p>${esc(d.description||'')}</p></div></div>`).join('');
+  }catch(e){
+    console.warn('No se pudieron cargar destinos',e);
+  }
 
-    const reservationTexts = cards[1].querySelectorAll('p');
-    if (reservationTexts[0]) reservationTexts[0].textContent = payments.payment_description;
-    if (reservationTexts[1]) reservationTexts[1].textContent = payments.payment_deadline;
+  try{
+    const r=await fetch('data/gallery.json');
+    if(!r.ok)throw Error();
+    const photos=await r.json();
+    galleryBox.innerHTML=(Array.isArray(photos)?photos:[]).map(p=>`<figure><img src="${esc(imgPath(p.image))}" alt="${esc(p.caption||'Recuerdo de Yado Tours')}" loading="lazy"><figcaption>${esc(p.caption||'Recuerdo de Yado Tours')}</figcaption></figure>`).join('');
+  }catch(e){
+    galleryBox.innerHTML='<p>Próximamente compartiremos más recuerdos de nuestros viajes.</p>';
+  }
 
-    const list = cards[2].querySelector('ul');
-    if (list) {
-      list.replaceChildren();
-      (payments.payment_methods || []).forEach(method => {
-        const li = document.createElement('li');
-        li.textContent = method;
-        list.appendChild(li);
-      });
+  try{
+    const r=await fetch('data/site.json');
+    if(!r.ok)throw Error();
+    const site=await r.json();
+    const set=(id,v)=>{
+      const el=document.getElementById(id);
+      if(el&&v!=null)el.textContent=v;
+    };
+
+    set('brand-name',site.brand);
+    set('about-brand',site.brand);
+    set('footer-brand',site.brand);
+    set('footer-tagline',site.tagline);
+    set('hero-badge',site.hero_badge);
+    set('hero-title-first',site.hero_title_first);
+    set('hero-title-second',site.hero_title_second);
+    set('hero-text',site.hero_text);
+    set('about-title',site.about_title);
+    set('about-text',site.about_text);
+    set('phone-display',site.phone_display);
+    set('social-handle',site.instagram);
+
+    const logo=document.getElementById('brand-logo');
+    if(logo&&site.logo)logo.src=imgPath(site.logo);
+
+    const hero=document.querySelector('.hero');
+    if(hero&&site.hero_image){
+      hero.style.backgroundImage=`linear-gradient(90deg,rgba(3,48,58,.86),rgba(3,48,58,.45) 48%,rgba(3,48,58,.08)),url("${imgPath(site.hero_image)}")`;
     }
 
-    const title = cards[3].querySelector('h3');
-    const description = cards[3].querySelector('p');
-
-    if (title) title.textContent = payments.cta_title;
-    if (description) description.textContent = payments.cta_text;
+    const contact=document.getElementById('contact-whatsapp');
+    if(contact){
+      const n=site.whatsapp||'584146243917';
+      contact.href=`https://wa.me/${n}?text=${encodeURIComponent('Hola Yado Tours, quiero información sobre los próximos viajes.')}`;
+    }
+  }catch(e){
+    console.warn('No se pudieron cargar los datos de Yado Tours',e);
   }
-} catch (e) {
-  console.warn('No se pudieron cargar los precios y pagos', e);
+
+  try{
+    const r=await fetch('data/payments.json');
+    if(!r.ok)throw Error('No se pudieron cargar los pagos');
+
+    const payments=await r.json();
+    const cards=document.querySelectorAll('#pagos .payment-card');
+
+    if(cards.length>=4){
+      const prices=cards[0].querySelectorAll('.payment-price');
+      if(prices[0])prices[0].textContent='Temporada baja: '+payments.low_season;
+      if(prices[1])prices[1].textContent='Temporada alta: '+payments.high_season;
+
+      const reservation=cards[1].querySelector('.payment-price');
+      if(reservation)reservation.textContent='Reserva: '+payments.reservation;
+
+      const reservationTexts=cards[1].querySelectorAll('p');
+      if(reservationTexts[0])reservationTexts[0].textContent=payments.payment_description;
+      if(reservationTexts[1])reservationTexts[1].textContent=payments.payment_deadline;
+
+      const list=cards[2].querySelector('ul');
+      if(list){
+        list.replaceChildren();
+        (payments.payment_methods||[]).forEach(method=>{
+          const li=document.createElement('li');
+          li.textContent=method;
+          list.appendChild(li);
+        });
+      }
+
+      const title=cards[3].querySelector('h3');
+      const description=cards[3].querySelector('p');
+      if(title)title.textContent=payments.cta_title;
+      if(description)description.textContent=payments.cta_text;
+    }
+  }catch(e){
+    console.warn('No se pudieron cargar los precios y pagos',e);
+  }
 }
-}
+
 loadYadoContent();
 </script>
 </body></html>
