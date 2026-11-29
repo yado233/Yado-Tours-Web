@@ -144,10 +144,12 @@ async function loadAnalytics(){
       details.appendChild(line);
     });
 
-  }catch(error){
-    document.getElementById("dataError").textContent = error.message;
+  }catch(err){
+    error.textContent = err.message || "No se pudo iniciar sesión. Inténtalo nuevamente.";
+  }finally{
+    button.disabled = false;
   }
-}
+});
 
 async function checkSession(){
   try{
