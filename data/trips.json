@@ -41,8 +41,17 @@
     "includes": [
       "Transporte ",
       "Hospedaje ",
-      "Comidas"
+      "Comidas",
+      "Lanchas"
     ],
-    "active": false
+    "places": [
+      "Paseo a las cuevas",
+      "Cayó Sal",
+      "Cayó Muerto",
+      "Los Juanes",
+      "Cayó Sombrero o Pescadores"
+    ],
+    "image": "/uploads/63679b41-9f57-44bf-98b8-df7e5c26555a.png",
+    "active": true
   }
 ]
