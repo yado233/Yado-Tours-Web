@@ -100,7 +100,7 @@ content:
       - name: caption
         label: Descripción
         type: string
-- name: ajustes
+   - name: ajustes
     label: Datos de Yado Tours
     type: file
     path: data/site.json
@@ -162,7 +162,7 @@ content:
         label: Imagen de portada
         type: string
 
-- name: pagos
+  - name: pagos
     label: Precios y formas de pago
     type: file
     path: data/payments.json
