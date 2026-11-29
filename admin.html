@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panel privado | Yado Tours</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f5f8;color:#202b3c;font-family:Arial,sans-serif}
@@ -33,6 +34,7 @@ button:disabled{opacity:.6}
 @media(min-width:650px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
+
 <body>
 <header>
 <h1>Yado Tours</h1>
@@ -40,20 +42,25 @@ button:disabled{opacity:.6}
 </header>
 
 <main>
+
 <section id="login" class="card">
 <h2>Acceso privado</h2>
 <p class="muted">Ingresa con tu correo autorizado.</p>
+
 <form id="loginForm">
 <label for="email">Correo electrónico</label>
 <input id="email" type="email" value="yadovvs@gmail.com" required>
+
 <label for="password">Contraseña</label>
 <input id="password" type="password" required>
+
 <button id="loginButton" type="submit">Iniciar sesión</button>
 <p id="loginError" class="error"></p>
 </form>
 </section>
 
 <section id="dashboard">
+
 <div class="card top">
 <div>
 <h2>Resumen de visitas</h2>
@@ -67,10 +74,12 @@ button:disabled{opacity:.6}
 <small>Vistas de página</small>
 <strong id="views">—</strong>
 </div>
+
 <div class="card stat">
 <small>Visitas</small>
 <strong id="visits">—</strong>
 </div>
+
 <div class="card stat">
 <small>Días con actividad</small>
 <strong id="activeDays">—</strong>
@@ -90,6 +99,7 @@ button:disabled{opacity:.6}
 </div>
 
 <p id="dataError" class="error"></p>
+
 </section>
 </main>
 
@@ -98,111 +108,165 @@ const loginSection = document.getElementById("login");
 const dashboard = document.getElementById("dashboard");
 
 async function loadAnalytics(){
-  document.getElementById("dataError").textContent = "";
+  const dataError = document.getElementById("dataError");
+  dataError.textContent = "";
+
   try{
     const response = await fetch("/api/analytics",{
       credentials:"same-origin",
       cache:"no-store"
     });
+
     const data = await response.json();
-    if(!response.ok) throw new Error(data.error || "No se pudieron cargar los datos.");
+
+    if(!response.ok){
+      throw new Error(data.error || "No se pudieron cargar las estadísticas.");
+    }
 
     const rows = data.daily || [];
-    const views = rows.reduce((total,row)=>total + (row.count || 0),0);
-    const visits = rows.reduce((total,row)=>total + (row.sum?.visits || 0),0);
 
-    document.getElementById("views").textContent = views.toLocaleString("es");
-    document.getElementById("visits").textContent = visits.toLocaleString("es");
+    const views = rows.reduce(
+      (total,row)=>total + (row.count || 0),0
+    );
+
+    const visits = rows.reduce(
+      (total,row)=>total + (row.sum?.visits || 0),0
+    );
+
+    document.getElementById("views").textContent =
+      views.toLocaleString("es");
+
+    document.getElementById("visits").textContent =
+      visits.toLocaleString("es");
+
     document.getElementById("activeDays").textContent =
       rows.filter(row=>row.count > 0).length;
 
     const chart = document.getElementById("chart");
     chart.innerHTML = "";
+
     const max = Math.max(1,...rows.map(row=>row.count || 0));
 
     rows.forEach(row=>{
       const bar = document.createElement("div");
       bar.className = "bar";
-      bar.style.height = Math.max(2,(row.count/max)*130) + "px";
-      bar.title = row.dimensions.date + ": " + row.count + " vistas";
+
+      bar.style.height =
+        Math.max(2,(row.count/max)*130) + "px";
+
+      bar.title =
+        row.dimensions.date + ": " + row.count + " vistas";
+
       const label = document.createElement("span");
       label.textContent = row.dimensions.date.slice(8);
+
       bar.appendChild(label);
       chart.appendChild(bar);
     });
 
     document.getElementById("chartMessage").textContent =
-      rows.length ? "Cada barra representa un día." : "Todavía no hay datos registrados.";
+      rows.length
+      ? "Cada barra representa un día."
+      : "Todavía no hay datos registrados.";
 
     const details = document.getElementById("details");
     details.innerHTML = "";
+
     rows.slice(-7).reverse().forEach(row=>{
       const line = document.createElement("p");
-      line.textContent = row.dimensions.date + " — " +
+
+      line.textContent =
+        row.dimensions.date + " — " +
         (row.count || 0) + " vistas — " +
         (row.sum?.visits || 0) + " visitas";
+
       details.appendChild(line);
     });
 
   }catch(err){
-    error.textContent = err.message || "No se pudo iniciar sesión. Inténtalo nuevamente.";
-  }finally{
-    button.disabled = false;
+    dataError.textContent =
+      err.message || "No se pudieron cargar las estadísticas.";
   }
-});
+}
 
 async function checkSession(){
   try{
-    const response = await fetch("/api/me",{credentials:"same-origin"});
+    const response = await fetch("/api/me",{
+      credentials:"same-origin",
+      cache:"no-store"
+    });
+
     if(response.ok){
       loginSection.style.display = "none";
       dashboard.style.display = "block";
       await loadAnalytics();
     }
-  }catch(error){}
+  }catch(err){
+    console.error("No se pudo comprobar la sesión.");
+  }
 }
 
-document.getElementById("loginForm").addEventListener("submit",async event=>{
-  event.preventDefault();
-  const button = document.getElementById("loginButton");
-  const error = document.getElementById("loginError");
-  button.disabled = true;
-  error.textContent = "Comprobando acceso...";
+document.getElementById("loginForm").addEventListener(
+  "submit",async event=>{
+    event.preventDefault();
 
-  try{
-    const response = await fetch("/api/login",{
-      method:"POST",
-      credentials:"same-origin",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        email:document.getElementById("email").value,
-        password:document.getElementById("password").value
-      })
-    });
-    const data = await response.json();
-    if(!response.ok) throw new Error(data.error || "Correo o contraseña incorrectos.");
+    const button = document.getElementById("loginButton");
+    const error = document.getElementById("loginError");
 
-    document.getElementById("password").value = "";
-    loginSection.style.display = "none";
-    dashboard.style.display = "block";
-    await loadAnalytics();
-  }catch(error){
-    error.textContent = error.message;
-  }finally{
-    button.disabled = false;
+    button.disabled = true;
+    error.textContent = "Comprobando acceso...";
+
+    try{
+      const response = await fetch("/api/login",{
+        method:"POST",
+        credentials:"same-origin",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          email:document.getElementById("email").value,
+          password:document.getElementById("password").value
+        })
+      });
+
+      const data = await response.json();
+
+      if(!response.ok){
+        throw new Error(
+          data.error || "Correo o contraseña incorrectos."
+        );
+      }
+
+      document.getElementById("password").value = "";
+      loginSection.style.display = "none";
+      dashboard.style.display = "block";
+
+      await loadAnalytics();
+
+    }catch(err){
+      error.textContent =
+        err.message || "No se pudo iniciar sesión.";
+
+    }finally{
+      button.disabled = false;
+    }
   }
-});
+);
 
-document.getElementById("logoutButton").addEventListener("click",async()=>{
-  await fetch("/api/logout",{
-    method:"POST",
-    credentials:"same-origin"
-  });
-  dashboard.style.display = "none";
-  loginSection.style.display = "block";
-});
+document.getElementById("logoutButton").addEventListener(
+  "click",async()=>{
+    try{
+      await fetch("/api/logout",{
+        method:"POST",
+        credentials:"same-origin"
+      });
+    }finally{
+      dashboard.style.display = "none";
+      loginSection.style.display = "block";
+    }
+  }
+);
 
 checkSession();
 </script>
+
 </body>
 </html>
